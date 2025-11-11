@@ -1,0 +1,23 @@
+name: Python Lint (pylint)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  security-events: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+
+      - name: Run pylint and upload to Code scanning
+        uses: advanced-security/python-lint-code-scanning-action@v1
+        with:
+          linter: pylint
+
